@@ -1,9 +1,10 @@
-const mirrorEnabledCheckbox = document.getElementById('mirror-enabled');
+const mirrorEnabledSwitch = document.getElementById('mirror-enabled');
 
 chrome.storage.local.get({ mirrorEnabled: true }).then(({ mirrorEnabled }) => {
-  mirrorEnabledCheckbox.checked = mirrorEnabled;
+  mirrorEnabledSwitch.checked = mirrorEnabled;
+  requestAnimationFrame(() => document.body.classList.add('ready'));
 });
 
-mirrorEnabledCheckbox.addEventListener('change', () => {
-  chrome.storage.local.set({ mirrorEnabled: mirrorEnabledCheckbox.checked });
+mirrorEnabledSwitch.addEventListener('change', () => {
+  chrome.storage.local.set({ mirrorEnabled: mirrorEnabledSwitch.checked });
 });

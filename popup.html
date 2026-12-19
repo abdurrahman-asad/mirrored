@@ -3,28 +3,120 @@
   <head>
     <meta charset="utf-8" />
     <style>
+      :root {
+        color-scheme: light dark;
+        --text: #1f2328;
+        --muted: #656d76;
+        --surface: #ffffff;
+        --divider: #e6e8eb;
+        --switch-off: #c9ced6;
+        --accent: #6d5ff3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #e8eaed;
+          --muted: #9aa0a6;
+          --surface: #202124;
+          --divider: #35363a;
+          --switch-off: #5f6368;
+          --accent: #8b7ff7;
+        }
+      }
       body {
         margin: 0;
+        width: 280px;
+        background: var(--surface);
+        color: var(--text);
+        font: 13px/1.4 system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         padding: 14px 16px;
-        width: 220px;
-        font: 13px system-ui, sans-serif;
+        border-bottom: 1px solid var(--divider);
+      }
+      h1 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
       }
       label {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 16px;
+        padding: 14px 16px;
         cursor: pointer;
       }
-      p {
-        margin: 8px 0 0;
-        color: #666;
+      .text {
+        flex: 1;
+      }
+      .title {
+        display: block;
+        font-weight: 500;
+      }
+      .hint {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
         font-size: 12px;
+      }
+      label:has(:checked) .when-off,
+      label:not(:has(:checked)) .when-on {
+        display: none;
+      }
+      input {
+        appearance: none;
+        flex: none;
+        position: relative;
+        width: 36px;
+        height: 20px;
+        margin: 0;
+        border-radius: 10px;
+        background: var(--switch-off);
+        cursor: pointer;
+      }
+      input::before {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+      }
+      input:checked {
+        background: var(--accent);
+      }
+      input:checked::before {
+        translate: 16px;
+      }
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      /* Off until the saved setting is shown, so opening the popup doesn't animate. */
+      .ready input,
+      .ready input::before {
+        transition: 0.15s ease;
       }
     </style>
   </head>
   <body>
-    <label><input type="checkbox" id="mirror-enabled" /> Mirror my camera</label>
-    <p>Others see you as you see yourself in a mirror.</p>
+    <header>
+      <img src="icons/icon48.png" width="24" height="24" alt="" />
+      <h1>Mirrored</h1>
+    </header>
+    <label>
+      <span class="text">
+        <span class="title">Mirror my camera</span>
+        <span class="hint when-on">Others see your mirror image.</span>
+        <span class="hint when-off">Others see you unmirrored.</span>
+      </span>
+      <input type="checkbox" role="switch" id="mirror-enabled" />
+    </label>
     <script src="popup.js"></script>
   </body>
 </html>
