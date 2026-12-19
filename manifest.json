@@ -25,7 +25,8 @@
         "https://meet.google.com/*"
       ],
       "js": [
-        "src/flip-camera.js"
+        "src/flip-camera.js",
+        "src/sites/meet.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"
