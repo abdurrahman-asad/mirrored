@@ -23,9 +23,9 @@ off or on; the change applies immediately, even mid-call.
 ## Zoom and Teams
 
 Zoom and Teams draw your preview themselves, so the extension can't correct it
-there. Turn off **Mirror my video** in the app's own settings (video settings
-in Zoom, device settings in Teams) and your preview will match what others see.
-The popup reminds you of this when you open it on those sites.
+there. Keep **Mirror my video** off in the app's own settings and your preview
+will match what others see. The popup reminds you of this when you open it on
+those sites.
 
 ## Good to know
 
@@ -37,3 +37,7 @@ The popup reminds you of this when you open it on those sites.
   sent anywhere by the extension.
 - The only permission is `storage`, used to remember the on/off switch. The
   extension runs only on Google Meet, Zoom and Microsoft Teams pages.
+
+## License
+
+[MIT](LICENSE)
