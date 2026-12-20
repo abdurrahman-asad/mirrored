@@ -70,7 +70,9 @@
       const blobUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
       try {
         // Pages that enforce Trusted Types (Meet does) reject a plain string here.
-        workerUrl = window.trustedTypes.createPolicy('mirrored', { createScriptURL: (url) => url }).createScriptURL(blobUrl);
+        workerUrl = window.trustedTypes
+          .createPolicy('mirrored', { createScriptURL: (url) => url })
+          .createScriptURL(blobUrl);
       } catch {
         // Teams only allows its own policy names, so the flip runs without a worker there.
         workerUrl = null;
@@ -82,13 +84,14 @@
   // Resolves to null when the page's security policy blocks the worker.
   function startFlipWorker() {
     return new Promise((resolve) => {
-      if (!getWorkerUrl()) {
+      const url = getWorkerUrl();
+      if (!url) {
         resolve(null);
         return;
       }
       let worker;
       try {
-        worker = new Worker(getWorkerUrl());
+        worker = new Worker(url);
       } catch {
         resolve(null);
         return;
