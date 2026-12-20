@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mirrored",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Sends your camera mirrored in video calls, and makes your own preview match what others see.",
   "minimum_chrome_version": "111",
   "icons": {
