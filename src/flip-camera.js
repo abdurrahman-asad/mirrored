@@ -62,15 +62,19 @@
     postMessage('ready');
   `;
 
-  let workerUrl = null;
+  // Unset until first needed; null once the page has refused it.
+  let workerUrl;
 
   function getWorkerUrl() {
-    if (!workerUrl) {
+    if (workerUrl === undefined) {
       const blobUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
-      // Pages that enforce Trusted Types (Meet does) reject a plain string here.
-      workerUrl = window.trustedTypes
-        ? window.trustedTypes.createPolicy('mirrored', { createScriptURL: (url) => url }).createScriptURL(blobUrl)
-        : blobUrl;
+      try {
+        // Pages that enforce Trusted Types (Meet does) reject a plain string here.
+        workerUrl = window.trustedTypes.createPolicy('mirrored', { createScriptURL: (url) => url }).createScriptURL(blobUrl);
+      } catch {
+        // Teams only allows its own policy names, so the flip runs without a worker there.
+        workerUrl = null;
+      }
     }
     return workerUrl;
   }
@@ -78,6 +82,10 @@
   // Resolves to null when the page's security policy blocks the worker.
   function startFlipWorker() {
     return new Promise((resolve) => {
+      if (!getWorkerUrl()) {
+        resolve(null);
+        return;
+      }
       let worker;
       try {
         worker = new Worker(getWorkerUrl());
