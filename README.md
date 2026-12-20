@@ -1,5 +1,7 @@
 # Mirrored
 
+![Without Mirrored you and others see two different pictures; with it you both see the same one](docs/screenshot.png)
+
 A Chrome extension that sends your camera mirrored in video calls, so others
 see you the way you see yourself in a mirror. On Google Meet it also corrects
 your own preview, so what you see is exactly what they see.
