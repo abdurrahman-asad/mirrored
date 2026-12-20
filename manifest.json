@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Mirrored",
+  "name": "Mirrored: Open-Source Camera Mirror",
   "version": "1.0.0",
-  "description": "Sends your camera mirrored in video calls, and makes your own preview match what others see.",
+  "description": "Lightweight camera mirror for Google Meet, Zoom and Teams. Mirrors the video others see, not just your own preview.",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon16.png",
