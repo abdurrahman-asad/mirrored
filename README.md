@@ -10,12 +10,18 @@ Works on Google Meet, Zoom and Microsoft Teams in the browser.
 
 ## Install
 
+Install it from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/afbmalmjeabkdaclbbiioncblhkklech),
+then reload any open Meet, Zoom or Teams tab.
+
+Requires Chrome 111 or later (or another Chromium browser of the same age).
+
+### From source
+
 1. Download or clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the repository folder.
 4. Reload any open Meet, Zoom or Teams tab.
-
-Requires Chrome 111 or later (or another Chromium browser of the same age).
 
 ## Use
 
